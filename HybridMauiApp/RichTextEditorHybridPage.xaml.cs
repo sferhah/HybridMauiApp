@@ -4,14 +4,14 @@ public partial class RichTextEditorHybridPage : ContentPage
 {
     public RichTextEditorHybridPage() => InitializeComponent();
 
-    bool firstApper = true;
+    bool firstAppear = true;
     protected override void OnAppearing()
     {
         base.OnAppearing();
 
-        if (firstApper)
+        if (firstAppear)
         {
-            firstApper = false;
+            firstAppear = false;
 
             var html = @"<div>
                         <h2>Lorem Ipsum</h2>
@@ -26,6 +26,6 @@ public partial class RichTextEditorHybridPage : ContentPage
     {
         var html = await MyRichText.GetHtml();
         await Clipboard.Default.SetTextAsync(html);
-        await DisplayAlert(string.Empty, "Copied to clipboard", "Ok");
+        await DisplayAlertAsync(string.Empty, "Copied to clipboard", "Ok");
     }
 }

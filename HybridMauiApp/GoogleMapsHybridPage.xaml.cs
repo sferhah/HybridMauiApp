@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Maui.Extensions;
-using HybridMauiApp.Cartography;
+﻿using HybridMauiApp.Cartography;
 using HybridMauiApp.Converters;
 using HybridMauiApp.Core;
 
@@ -37,13 +36,13 @@ public partial class GoogleMapsHybridPage : ContentPage
             return;
         }
 
-        await DisplayAlert("InfoWindow", $"'{entityViewModel.Label}' clicked", "Ok");        
+        await DisplayAlertAsync("InfoWindow", $"'{entityViewModel.Label}' clicked", "Ok");        
     }
 
     private async void MyMap_ClusterClicked(object? sender, ClusterClickedEventArgs e)
     {
         var clusterAsString = string.Join("\n", e.Pins.Select(p => p.BindingContext).OfType<EntityViewModel>().Select(i => i.Label));
-        await DisplayAlert("Cluster", $"{clusterAsString}", "Ok");
+        await DisplayAlertAsync("Cluster", $"{clusterAsString}", "Ok");
     }
 
     private async void MyPositionButton_Clicked(object sender, EventArgs e)

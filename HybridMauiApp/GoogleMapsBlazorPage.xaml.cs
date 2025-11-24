@@ -36,19 +36,19 @@ public partial class GoogleMapsBlazorPage : ContentPage
             return;
         }
 
-        await DisplayAlert("InfoWindow", $"'{entityViewModel.Label}' clicked", "Ok");
+        await DisplayAlertAsync("InfoWindow", $"'{entityViewModel.Label}' clicked", "Ok");
     }
 
     private async void MyMap_ClusterClicked(object? sender, ClusterClickedEventArgs e)
     {
         if (e.Pins.Count == 0)
         {
-            await DisplayAlert("Error", "Feature no longer available with Blazor (BlazorGoogleMaps lib), use the js page", "Ok");
+            await DisplayAlertAsync("Error", "Feature no longer available with Blazor (BlazorGoogleMaps lib), use the js page", "Ok");
             return;
         }
 
         var clusterAsString = string.Join("\n", e.Pins.Select(p => p.BindingContext).OfType<EntityViewModel>().Select(i => i.Label));
-        await DisplayAlert("Cluster", $"{clusterAsString}", "Ok");
+        await DisplayAlertAsync("Cluster", $"{clusterAsString}", "Ok");
     }
 
     private async void MyPositionButton_Clicked(object sender, EventArgs e)
