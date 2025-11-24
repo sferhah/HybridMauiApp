@@ -187,33 +187,33 @@
                 // RendererObjectName = "customRendererLib.interpolatedRenderer"
             });
 
-            // 1. workaround for "onClusterClick": AddListener<T> causes System.Text.Json to crash due to excessive depth
-            await _markerClustering.AddListener<GoogleClusterClickEvent>("click", async (e) =>
-              {
-                  var selected_pins = e.Markers.Where(x=> x != null).SelectMany(marker => _pins.Where(x => x.Position.Latitude == marker.Position.Lat && x.Position.Longitude == marker.Position.Lng)).ToList();
+            // // 1. workaround for "onClusterClick": AddListener<T> causes System.Text.Json to crash due to excessive depth
+            // await _markerClustering.AddListener<GoogleClusterClickEvent>("click", async (e) =>
+            //   {
+            //       var selected_pins = e.Markers.Where(x=> x != null).SelectMany(marker => _pins.Where(x => x.Position.Latitude == marker.Position.Lat && x.Position.Longitude == marker.Position.Lng)).ToList();
 
-                  if (_infoWindow != null)
-                  {
-                      await _infoWindow.Close();
-                  }
+            //       if (_infoWindow != null)
+            //       {
+            //           await _infoWindow.Close();
+            //       }
 
-                  Listener?.OnClusterClick(selected_pins);
-              });
+            //       Listener?.OnClusterClick(selected_pins);
+            //   });
 
-            // 2. workaround for "onClusterClick": AddListener<T> causes System.Text.Json to crash due to excessive depth
-            await _markerClustering.AddListener<System.Text.Json.JsonElement>("click", async (e) =>
-              {
-                  var positions = GetPositions(e).GroupBy(x => new { x.Lat, x.Lng }).Select(g => g.First()).ToList();
+            // // 2. workaround for "onClusterClick": AddListener<T> causes System.Text.Json to crash due to excessive depth
+            // await _markerClustering.AddListener<System.Text.Json.JsonElement>("click", async (e) =>
+            //   {
+            //       var positions = GetPositions(e).GroupBy(x => new { x.Lat, x.Lng }).Select(g => g.First()).ToList();
 
-                  var selected_pins = positions.SelectMany(marker => _pins.Where(x => x.Position.Latitude == marker.Lat && x.Position.Longitude == marker.Lng)).ToList();
+            //       var selected_pins = positions.SelectMany(marker => _pins.Where(x => x.Position.Latitude == marker.Lat && x.Position.Longitude == marker.Lng)).ToList();
 
-                  if (_infoWindow != null)
-                  {
-                      await _infoWindow.Close();
-                  }
+            //       if (_infoWindow != null)
+            //       {
+            //           await _infoWindow.Close();
+            //       }
 
-                  Listener?.OnClusterClick(selected_pins);
-              });
+            //       Listener?.OnClusterClick(selected_pins);
+            //   });
 
             // 3. workaround for "onClusterClick": The non-generic is properly fired but the cluster is missing
             await _markerClustering.AddListener("click", () =>
