@@ -20,6 +20,8 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
 		<!-- Display name -->
 		<ApplicationTitle>HybridMauiApp</ApplicationTitle>
 
@@ -75,17 +77,4 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\HybridMauiApp.Core\HybridMauiApp.Core.csproj" />
 	</ItemGroup>
-
-	<ItemGroup>
-	  <Compile Update="RichTextEditorHybridPage.xaml.cs">
-	    <DependentUpon>RichTextEditorHybridPage.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="GoogleMapsHybridPage.xaml.cs">
-	    <DependentUpon>GoogleMapsHybridPage.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="GoogleMapsBlazorPage.xaml.cs">
-	    <DependentUpon>GoogleMapsBlazorPage.xaml</DependentUpon>
-	  </Compile>
-	</ItemGroup>
-
 </Project>
